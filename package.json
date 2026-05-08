@@ -1,0 +1,18 @@
+{
+  "name": "fabric-themes-config",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "generate": "node generate-colours.js"
+  },
+  "devDependencies": {
+    "sass-export": "^2.1.2"
+  },
+  "dependencies": {
+    "@immediate_media/foundations": "^20.391.0",
+    "@immediate_media/site-config": "^1.202.0",
+    "@immediate_media/themes": "^20.387.0"
+  }
+}

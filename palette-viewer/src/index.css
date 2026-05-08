@@ -1,0 +1,414 @@
+/* ─── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Design tokens ──────────────────────────────────────────── */
+:root {
+  --sidebar-width: 230px;
+
+  --color-bg: #f2f2f7;
+  --color-surface: #ffffff;
+  --color-border: #e5e5ea;
+  --color-text-primary: #1c1c1e;
+  --color-text-secondary: #636366;
+  --color-text-tertiary: #aeaeb2;
+
+  --color-sidebar-bg: #1c1c1e;
+  --color-sidebar-text: rgba(255, 255, 255, 0.55);
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-border: rgba(255, 255, 255, 0.08);
+  --color-sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+  --color-sidebar-active-bg: rgba(255, 255, 255, 0.1);
+  --color-sidebar-accent: #0a84ff;
+
+  --color-accent: #0071e3;
+
+  --radius-card: 10px;
+  --radius-swatch: 8px 8px 0 0;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+/* ─── App shell ──────────────────────────────────────────────── */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--sidebar-width);
+  background: var(--color-sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar__header {
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--color-sidebar-border);
+  flex-shrink: 0;
+}
+
+.sidebar__eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-sidebar-accent);
+  margin-bottom: 0.2rem;
+}
+
+.sidebar__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sidebar__nav {
+  flex: 1;
+  padding: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar__link {
+  display: block;
+  padding: 0.55rem 1.25rem;
+  color: var(--color-sidebar-text);
+  text-decoration: none;
+  font-size: 0.875rem;
+  border-left: 3px solid transparent;
+  transition: color 0.12s, background 0.12s, border-color 0.12s;
+}
+
+.sidebar__link:hover {
+  color: var(--color-sidebar-text-active);
+  background: var(--color-sidebar-hover-bg);
+}
+
+.sidebar__link--active {
+  color: var(--color-sidebar-text-active);
+  background: var(--color-sidebar-active-bg);
+  border-left-color: var(--color-sidebar-accent);
+  font-weight: 500;
+}
+
+.sidebar__footer {
+  padding: 0.875rem 1.25rem;
+  border-top: 1px solid var(--color-sidebar-border);
+  font-size: 0.75rem;
+  color: var(--color-sidebar-text);
+  flex-shrink: 0;
+}
+
+/* ─── Main content ───────────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+}
+
+/* ─── Brand layout ───────────────────────────────────────────── */
+.brand-layout {
+  padding: 2rem 2.5rem 4rem;
+  max-width: 1440px;
+}
+
+.brand-header {
+  margin-bottom: 2rem;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand-header__name {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+}
+
+/* ─── Brand tabs (Colours / Typography) ──────────────────────── */
+.brand-header__tabs {
+  display: flex;
+  gap: 0;
+  margin-top: 0.5rem;
+}
+
+.brand-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.12s, border-color 0.12s;
+}
+
+.brand-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.brand-tab--active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.brand-tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.05rem 0.4rem;
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+/* ─── Shared page wrapper ────────────────────────────────────── */
+.page-content {
+  padding-top: 1.5rem;
+}
+
+.page-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+}
+
+.page-meta__badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
+}
+
+/* ─── Colour groups ──────────────────────────────────────────── */
+.brand-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.colour-group {
+  /* no extra styling needed */
+}
+
+.colour-group__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.875rem;
+}
+
+.colour-group__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.05rem 0.45rem;
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ─── Colour grid ────────────────────────────────────────────── */
+.colour-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 0.875rem;
+}
+
+/* ─── Colour card ────────────────────────────────────────────── */
+.colour-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.colour-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.colour-swatch {
+  height: 88px;
+  width: 100%;
+}
+
+/* Checkerboard pattern for transparent values */
+.colour-swatch--transparent {
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #ccc 25%, transparent 25%),
+    linear-gradient(-45deg, #ccc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ccc 75%),
+    linear-gradient(-45deg, transparent 75%, #ccc 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0px;
+}
+
+.colour-info {
+  padding: 0.625rem 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.colour-key {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.colour-hex {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.colour-rgb {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+}
+
+.colour-rgb--muted {
+  color: var(--color-text-tertiary);
+}
+
+/* ─── Typography grid ────────────────────────────────────────── */
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.875rem;
+}
+
+/* ─── Typography card (mirrors ColourCard structure) ─────────── */
+.type-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.type-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Preview area — equivalent to the colour swatch */
+.type-card__preview {
+  min-height: 96px;
+  padding: 1rem 1rem 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.type-card__preview--font {
+  /* Font family cards use a slightly taller preview */
+  min-height: 80px;
+  align-items: center;
+}
+
+/* Info strip — equivalent to the colour-info section */
+.type-card__info {
+  padding: 0.625rem 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.type-card__label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.1rem;
+}
+
+.type-card__key {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.type-card__size-font {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.type-card__weight {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+}
